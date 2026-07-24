@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Bubu ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ══ MUSIC PLAYER ══ -->
+    <div class="music-player" id="musicPlayer" style="display:none">
+        <button class="music-btn" id="musicBtn" aria-label="Toggle music">🎵</button>
+        <input type="range" class="vol-slider" id="volSlider" min="0" max="100" value="60" aria-label="Volume" />
+        <div class="music-bars" id="musicBars" style="display:none">
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <!-- ══ PAGE DOTS ══ -->
+    <div class="page-dots" id="pageDots" style="display:none">
+        <button class="dot" data-page="1" aria-label="Page 1"></button>
+        <button class="dot" data-page="2" aria-label="Page 2"></button>
+        <button class="dot" data-page="3" aria-label="Page 3"></button>
+        <button class="dot" data-page="4" aria-label="Page 4"></button>
+        <button class="dot" data-page="5" aria-label="Page 5"></button>
+    </div>
+
+    <!-- ══════════════════════════════════
+     PAGE 0  –  SURPRISE DOOR + COUNTDOWN
+══════════════════════════════════ -->
+    <div id="page0" class="page active">
+        <canvas class="stars-canvas" id="stars0"></canvas>
+        <div class="moon"></div>
+        <div class="floaters" id="floaters0"></div>
+
+        <!-- COUNTDOWN TIMER -->
+        <div class="countdown-wrap" id="countdownWrap">
+            <p class="cd-label">🎂 Birthday Countdown 🎂</p>
+            <div class="cd-boxes">
+                <div class="cd-box"><span id="cdDays">00</span><small>Days</small></div>
+                <div class="cd-sep">:</div>
+                <div class="cd-box"><span id="cdHours">00</span><small>Hours</small></div>
+                <div class="cd-sep">:</div>
+                <div class="cd-box"><span id="cdMins">00</span><small>Mins</small></div>
+                <div class="cd-sep">:</div>
+                <div class="cd-box"><span id="cdSecs">00</span><small>Secs</small></div>
+            </div>
+            <p class="cd-date">24 August 2026 💖</p>
+        </div>
+
+        <div class="door-center">
+            <div class="envelope-wrap" id="envWrap">
+                <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open your surprise">
+                    <div class="env-flap" id="envFlap"></div>
+                    <div class="env-front">
+                        <div class="env-heart">❤️</div>
+                        <p class="env-to">For My Bubu</p>
+                    </div>
+                </div>
+                <div class="sparkle-burst" id="sparkleBurst"></div>
+            </div>
+            <p class="hint-text" id="hintText">✨ Click to open your surprise ✨</p>
+            <p class="opening-text" id="openingText" style="display:none">🎉 Opening your surprise... 🎉</p>
+        </div>
+
+        <div class="door-bottom">
+            <p class="door-name">Happy Birthday</p>
+            <p class="door-bubu">My Bubu 💖</p>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+     PAGE 1  –  BIRTHDAY MAIN
+══════════════════════════════════ -->
+    <div id="page1" class="page">
+        <canvas class="stars-canvas" id="stars1"></canvas>
+        <canvas class="particles-canvas" id="particles1"></canvas>
+        <div class="moon"></div>
+        <div class="fairy-lights" id="fairyLights1"></div>
+        <div class="confetti-wrap" id="confetti1"></div>
+        <div class="floaters" id="floaters1"></div>
+
+        <div class="page-content">
+            <div class="title-wrap">
+                <h1 class="golden-title">Happy Birthday,</h1>
+                <h1 class="golden-title big">My Bubu ❤️</h1>
+            </div>
+            <p class="date-text">24 August 2026</p>
+
+            <div class="decor-row">
+                <!-- Teddy Bear -->
+                <div class="teddy-wrap">
+                    <div class="teddy">
+                        <div class="t-head">
+                            <div class="t-ear left"></div>
+                            <div class="t-ear right"></div>
+                            <div class="t-face">
+                                <div class="t-eye"></div>
+                                <div class="t-eye"></div>
+                                <div class="t-nose"></div>
+                                <div class="t-mouth"></div>
+                            </div>
+                        </div>
+                        <div class="t-body">
+                            <div class="t-arm left"></div>
+                            <div class="t-arm right"></div>
+                            <div class="t-heart-clip">
+                                <span>I Love You</span>
+                                <span class="t-name">Bubu 💕</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Birthday Cake — CLICKABLE for cutting! -->
+                <div class="cake-wrap" id="cakeWrap">
+                    <p class="cake-hint" id="cakeHint">🔪 Tap the cake to cut it!</p>
+                    <div class="cake" id="cakeEl" role="button" tabindex="0" aria-label="Cut the birthday cake"
+                        onclick="cutCake()" onkeydown="if(event.key==='Enter')cutCake()">
+                        <div class="candles-row">
+                            <div class="candle">
+                                <div class="flame"></div>
+                            </div>
+                            <div class="candle">
+                                <div class="flame"></div>
+                            </div>
+                            <div class="candle">
+                                <div class="flame"></div>
+                            </div>
+                            <div class="candle">
+                                <div class="flame"></div>
+                            </div>
+                            <div class="candle">
+                                <div class="flame"></div>
+                            </div>
+                        </div>
+                        <div class="cake-layer l1"><span>🌸🌸🌸</span></div>
+                        <div class="cake-layer l2"><span>💕💕</span></div>
+                        <div class="cake-layer l3"><span>🎀</span></div>
+                        <div class="cake-plate"></div>
+                        <!-- Knife overlay -->
+                        <div class="cake-knife" id="cakeKnife">🔪</div>
+                        <!-- Cut line -->
+                        <div class="cut-line" id="cutLine"></div>
+                    </div>
+                    <!-- Cut piece that slides out -->
+                    <div class="cake-slice" id="cakeSlice">�</div>
+                    <!-- Post-cut message -->
+                    <div class="cut-msg" id="cutMsg" style="display:none">
+                        🎂 Happy Birthday Bubu! 🎂
+                    </div>
+                </div>
+            </div>
+
+            <div class="roses-row">🌹🌷🌹🌸🌹🌷🌹🌸🌹</div>
+
+            <button class="next-btn" onclick="goToPage(2)">💌 Open My Letter &rarr;</button>
+        </div>
+
+        <div class="balloons-row" id="balloons1"></div>
+        <div class="gifts-row">
+            <span class="gift" style="left:15%">🎁</span>
+            <span class="gift" style="left:48%">🎁</span>
+            <span class="gift" style="left:78%">🎁</span>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+     PAGE 2  –  LOVE LETTER
+══════════════════════════════════ -->
+    <div id="page2" class="page">
+        <canvas class="stars-canvas" id="stars2"></canvas>
+        <div class="moon"></div>
+        <div class="floaters" id="floaters2"></div>
+
+        <div class="page-content">
+            <div class="letter-paper">
+                <div class="letter-seal">💌</div>
+                <h2 class="letter-heading">To My Dearest Bubu</h2>
+                <div class="letter-divider">❦</div>
+                <div class="letter-body">
+                    <p class="letter-line first-line">Happy Birthday, Bubu! ❤️</p>
+                    <p class="letter-line">You are my happiness, my peace, and my forever.</p>
+                    <p class="letter-line">Wishing you endless love, laughter, success,</p>
+                    <p class="letter-line">and the most beautiful memories.</p>
+                    <p class="letter-line">I love you more every single day.</p>
+                    <p class="letter-line">You make every moment magical ✨</p>
+                    <p class="letter-line">Every smile of yours is my favourite sight 😊</p>
+                    <p class="letter-line">You are my world, my everything 🌍</p>
+                    <p class="letter-line last-line">Forever Yours. 💖</p>
+                </div>
+                <div class="letter-signature">
+                    <p>With all my love 💝</p>
+                    <p class="sig-name">Forever Yours ✍️</p>
+                </div>
+            </div>
+
+            <div class="letter-nav">
+                <button class="nav-btn back" onclick="goToPage(1)">&larr; Back</button>
+                <button class="nav-btn next" onclick="goToPage(3)">📸 Our Moments &rarr;</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+     PAGE 3  –  OUR MOMENTS
+══════════════════════════════════ -->
+    <div id="page3" class="page">
+        <canvas class="stars-canvas" id="stars3"></canvas>
+        <div class="moon"></div>
+        <div class="fairy-lights" id="fairyLights3"></div>
+
+        <div class="page-content">
+            <div class="gallery-header">
+                <h2 class="gallery-title">💖 Our Moments 💖</h2>
+                <p class="gallery-subtitle">Every picture tells our love story...</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-card" onclick="openLightbox('moment1.jpeg','Us 💕')" tabindex="0">
+                    <div class="card-inner"><img src="moment1.jpeg" alt="Us 💕" loading="lazy" />
+                        <div class="card-overlay"><span>Us 💕</span></div>
+                    </div>
+                    <div class="polaroid-bottom">Us 💕</div>
+                    <span class="corner tl"></span><span class="corner tr"></span>
+                    <span class="corner bl"></span><span class="corner br"></span>
+                </div>
+                <div class="gallery-card" onclick="openLightbox('moment2.jpeg','My favorite smile 😊')" tabindex="0">
+                    <div class="card-inner"><img src="moment2.jpeg" alt="My favorite smile 😊" loading="lazy" />
+                        <div class="card-overlay"><span>My favorite smile 😊</span></div>
+                    </div>
+                    <div class="polaroid-bottom">My favorite smile 😊</div>
+                    <span class="corner tl"></span><span class="corner tr"></span>
+                    <span class="corner bl"></span><span class="corner br"></span>
+                </div>
+                <div class="gallery-card" onclick="openLightbox('moment3.jpeg','Together always 🥰')" tabindex="0">
+                    <div class="card-inner"><img src="moment3.jpeg" alt="Together always 🥰" loading="lazy" />
+                        <div class="card-overlay"><span>Together always 🥰</span></div>
+                    </div>
+                    <div class="polaroid-bottom">Together always 🥰</div>
+                    <span class="corner tl"></span><span class="corner tr"></span>
+                    <span class="corner bl"></span><span class="corner br"></span>
+                </div>
+                <div class="gallery-card" onclick="openLightbox('moment4.jpeg','Every moment with you ❤️')"
+                    tabindex="0">
+                    <div class="card-inner"><img src="moment4.jpeg" alt="Every moment with you ❤️" loading="lazy" />
+                        <div class="card-overlay"><span>Every moment with you ❤️</span></div>
+                    </div>
+                    <div class="polaroid-bottom">Every moment with you ❤️</div>
+                    <span class="corner tl"></span><span class="corner tr"></span>
+                    <span class="corner bl"></span><span class="corner br"></span>
+                </div>
+                <div class="gallery-card" onclick="openLightbox('moment5.jpeg','My world, my Bubu 💖')" tabindex="0">
+                    <div class="card-inner"><img src="moment5.jpeg" alt="My world, my Bubu 💖" loading="lazy" />
+                        <div class="card-overlay"><span>My world, my Bubu 💖</span></div>
+                    </div>
+                    <div class="polaroid-bottom">My world, my Bubu 💖</div>
+                    <span class="corner tl"></span><span class="corner tr"></span>
+                    <span class="corner bl"></span><span class="corner br"></span>
+                </div>
+            </div>
+
+            <div class="letter-nav">
+                <button class="nav-btn back" onclick="goToPage(2)">&larr; Back</button>
+                <button class="nav-btn next" onclick="goToPage(4)">🎆 Final Surprise &rarr;</button>
+            </div>
+        </div>
+
+        <!-- Lightbox -->
+        <div id="lightbox" class="lb-backdrop" style="display:none" onclick="closeLightbox()">
+            <div class="lb-content" onclick="event.stopPropagation()">
+                <button class="lb-close" onclick="closeLightbox()" aria-label="Close">✕</button>
+                <img id="lbImg" src="" alt="" />
+                <p id="lbCaption" class="lb-caption"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+     PAGE 4  –  FINAL ENDING
+══════════════════════════════════ -->
+    <div id="page4" class="page">
+        <canvas class="fireworks-canvas" id="fireworksCanvas"></canvas>
+        <canvas class="stars-canvas" id="stars4"></canvas>
+        <div class="moon"></div>
+        <div class="floaters" id="floaters4"></div>
+
+        <div class="page-content ending-content">
+            <div class="ending-title-wrap">
+                <h1 class="ending-title">Happy Birthday</h1>
+                <h1 class="ending-name">My Bubu 💖</h1>
+            </div>
+
+            <div class="ending-card">
+                <p class="end-line end-first">Happy Birthday, Bubu! ❤️</p>
+                <p class="end-line">You are my happiness, my peace, and my forever.</p>
+                <p class="end-line">Wishing you endless love, laughter, success,</p>
+                <p class="end-line">and beautiful memories.</p>
+                <p class="end-line">I love you more every single day.</p>
+                <p class="end-line end-last">Forever Yours. 💖</p>
+            </div>
+
+            <div class="big-heart">💝</div>
+            <p class="click-hint">🎆 Tap anywhere for more fireworks!</p>
+
+            <div class="letter-nav" style="margin-top:1rem">
+                <button class="nav-btn back" onclick="goToPage(3)">&larr; Back</button>
+                <button class="nav-btn next" onclick="goToPage(5)">🎉 Let's Celebrate &rarr;</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════
+     PAGE 5  –  LET'S CELEBRATE 🎉
+══════════════════════════════════ -->
+    <div id="page5" class="page">
+        <canvas class="stars-canvas" id="stars5"></canvas>
+        <canvas class="celebrate-canvas" id="celebrateCanvas"></canvas>
+        <div class="moon"></div>
+
+        <!-- Disco light rays -->
+        <div class="disco-lights" id="discoLights" aria-hidden="true">
+            <div class="disco-ray r1"></div>
+            <div class="disco-ray r2"></div>
+            <div class="disco-ray r3"></div>
+            <div class="disco-ray r4"></div>
+            <div class="disco-ray r5"></div>
+            <div class="disco-ray r6"></div>
+        </div>
+
+        <!-- Disco ball -->
+        <div class="disco-ball" aria-hidden="true">
+            <div class="disco-inner">🪩</div>
+        </div>
+
+        <div class="page-content celebrate-content">
+
+            <!-- Title -->
+            <div class="celeb-title-wrap">
+                <h1 class="celeb-title">🎉 Let's Celebrate! 🎉</h1>
+                <p class="celeb-sub">It's Bubu's Special Day! 💖</p>
+            </div>
+
+            <!-- Dancer stage -->
+            <div class="dance-stage" id="danceStage" aria-label="Dance floor">
+                <div class="dance-floor-lights">
+                    <span class="dfl"></span><span class="dfl"></span><span class="dfl"></span>
+                    <span class="dfl"></span><span class="dfl"></span><span class="dfl"></span>
+                    <span class="dfl"></span><span class="dfl"></span><span class="dfl"></span>
+                </div>
+
+                <!-- Dancer A (left) -->
+                <div class="dancer dancer-a" id="dancerA" aria-hidden="true">
+                    <div class="d-head">
+                        <div class="d-face">😊</div>
+                    </div>
+                    <div class="d-body">
+                        <div class="d-arm d-arm-l"></div>
+                        <div class="d-arm d-arm-r"></div>
+                        <div class="d-torso"></div>
+                        <div class="d-skirt"></div>
+                    </div>
+                    <div class="d-legs">
+                        <div class="d-leg d-leg-l"></div>
+                        <div class="d-leg d-leg-r"></div>
+                    </div>
+                    <div class="d-label">Bubu 💃</div>
+                </div>
+
+                <!-- Dancer B (right) -->
+                <div class="dancer dancer-b" id="dancerB" aria-hidden="true">
+                    <div class="d-head">
+                        <div class="d-face">🥰</div>
+                    </div>
+                    <div class="d-body">
+                        <div class="d-arm d-arm-l"></div>
+                        <div class="d-arm d-arm-r"></div>
+                        <div class="d-torso boy"></div>
+                        <div class="d-pants"></div>
+                    </div>
+                    <div class="d-legs">
+                        <div class="d-leg d-leg-l"></div>
+                        <div class="d-leg d-leg-r"></div>
+                    </div>
+                    <div class="d-label">Babu 🕺</div>
+                </div>
+
+                <!-- Dance floor glow -->
+                <div class="dance-floor"></div>
+            </div>
+
+            <!-- Music beat visualizer -->
+            <div class="beat-vis" id="beatVis" aria-label="Music beat visualizer">
+                <div class="beat-bar"></div>
+                <div class="beat-bar"></div>
+                <div class="beat-bar"></div>
+                <div class="beat-bar"></div>
+                <div class="beat-bar"></div>
+                <div class="beat-bar"></div>
+                <div class="beat-bar"></div>
+                <div class="beat-bar"></div>
+                <div class="beat-bar"></div>
+                <div class="beat-bar"></div>
+                <div class="beat-bar"></div>
+                <div class="beat-bar"></div>
+                <div class="beat-bar"></div>
+                <div class="beat-bar"></div>
+                <div class="beat-bar"></div>
+            </div>
+
+            <!-- Emoji party crowd -->
+            <div class="party-crowd" aria-hidden="true">
+                <span>🎊</span><span>🥳</span><span>🎈</span><span>🎉</span><span>🎀</span>
+                <span>🥂</span><span>🎆</span><span>💃</span><span>🕺</span><span>🎊</span>
+            </div>
+
+            <!-- Nav -->
+            <div class="letter-nav celeb-nav">
+                <button class="nav-btn back" onclick="goToPage(4)">&larr; Back</button>
+                <button class="nav-btn restart" onclick="goToPage(0)">🔄 Start Over</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
